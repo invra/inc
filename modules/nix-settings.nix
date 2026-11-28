@@ -44,9 +44,7 @@ let
         };
         gc = {  
           automatic = true;
-          dates = "weekly";
           options = "--delete-older-than 1d";
-          persistent = true;
         };
       };
     };

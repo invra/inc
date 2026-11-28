@@ -140,7 +140,7 @@
       programs.nixcord = {
         enable = true;
         discord = {
-          package = if (pkgs.stdenv.hostPlatform.isLinux && pkgs.stdenv.hostPlatform.isx86_64) then discord else pkgs.discord;
+          package = lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && pkgs.stdenv.hostPlatform.isx86_64) discord;
           equicord.enable = true;
         };
         config.plugins = {
