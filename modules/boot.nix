@@ -6,7 +6,7 @@
     }:
     {
       boot = {
-        kernelPackages = pkgs.linuxPackages_7_2;
+        kernelPackages = pkgs.linuxPackages_7_3;
 
         kernel.sysctl = {
           "vm.max_map_count" = 2147483642;
