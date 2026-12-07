@@ -210,7 +210,7 @@
         theme = {
           source = "builtin";
           builtin = "Rosé Pine";
-          templates.builtin_ids = [ "foot" "gtk3" "gtk4" "kcolorscheme" "umbriel" ];
+          templates.builtin_ids = [ "foot" "gtk3" "gtk4" "kcolorscheme" "umbriel" "luciole" ];
         };
         wallpaper = {
           directory = ../wallpapers;

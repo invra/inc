@@ -41,7 +41,6 @@ in
           systemPackages = with pkgs; [
             xwayland-satellite
             pciutils
-            nautilus
             lsof
           ];
         };
