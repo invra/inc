@@ -231,7 +231,7 @@ in
                 "Super+Space" = "spawn ${pkgs.tofi}/bin/tofi-drun --drun-launch=true";
                 "Mod+Shift+S" = "spawn noctalia msg screenshot-region";
                 "Super+Return" = "spawn ${pkgs.ghostty}/bin/ghostty";
-                "Super+F" = "spawn ${pkgs.nautilus}/bin/nautilus";
+                "Mod+F" = "spawn luciole";
                 "Mod+B" = "spawn xdg-open https:";
 
                 "Mod+1" = "workspace-switch 1";

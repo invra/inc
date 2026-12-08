@@ -61,14 +61,14 @@
       };
 
     homeManager.base =
-      { pkgs, linux, ... }:
+      { linux, ... }:
       {
         services.udiskie = lib.optionalAttrs linux {
           enable = true;
           settings = {
             # workaround for
             # https://github.com/nix-community/home-manager/issues/632
-            program_options.file_manager = "${pkgs.nautilus}/bin/nautilus";
+            program_options.file_manager = "luciole";
           };
         };
       };
