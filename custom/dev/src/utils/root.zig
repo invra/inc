@@ -1,20 +1,17 @@
 const std = @import("std");
-const pwd_c = @import("pwd");
-const unistd_c = @import("unistd");
+const c = std.c;
 
-pub fn getUserShell(allocator: std.mem.Allocator) ![]u8 {
-    const fallback = "/usr/bin/sh";
+pub fn userShell(buf: []u8) [:0]const u8 {
+    const fallback = "/bin/sh";
 
-    var pw: pwd_c.struct_passwd = undefined;
-    var result: ?*pwd_c.struct_passwd = null;
-    var buf: [4096]u8 = undefined;
+    var pw: c.passwd = undefined;
+    var result: ?*c.passwd = null;
 
-    if (pwd_c.getpwuid_r(unistd_c.getuid(), &pw, &buf, buf.len, &result) != 0 or result == null or pw.pw_shell == null or pw.pw_shell[0] == 0) {
-        return allocator.dupe(u8, fallback);
-    }
+    if (c.getpwuid_r(c.getuid(), &pw, buf.ptr, buf.len, &result) != 0)
+        return fallback;
+    const entry = result orelse return fallback;
+    const shell = entry.shell orelse return fallback;
+    if (shell[0] == 0) return fallback;
 
-    const shell = std.mem.span(pw.pw_shell);
-    if (shell.len == 0) return allocator.dupe(u8, fallback);
-
-    return allocator.dupe(u8, shell);
+    return std.mem.span(shell);
 }

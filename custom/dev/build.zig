@@ -1,37 +1,12 @@
 const std = @import("std");
-const Translator = @import("translate_c").Translator;
 
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const wf = b.addWriteFiles();
-    const pwd_h = wf.add("pwd.h", "#include <pwd.h>");
-    const unistd_h = wf.add("unistd.h", "#include <unistd.h>");
-
-    const translate_c = b.dependency("translate_c", .{});
-
-    const pwd_translator: Translator = .init(translate_c, .{
-        //
-        .c_source_file = pwd_h,
-        .target = target,
-        .optimize = optimize,
-    });
-    const unistd_translator: Translator = .init(translate_c, .{
-        //
-        .c_source_file = unistd_h,
-        .target = target,
-        .optimize = optimize,
-    });
-
     const utils_mod = b.addModule("dev", .{
         .root_source_file = b.path("src/utils/root.zig"),
         .target = target,
-        .imports = &.{
-            //
-            .{ .name = "pwd", .module = pwd_translator.mod },
-            .{ .name = "unistd", .module = unistd_translator.mod },
-        },
     });
 
     const exe = b.addExecutable(.{
@@ -40,6 +15,7 @@ pub fn build(b: *std.Build) void {
             .root_source_file = b.path("src/main.zig"),
             .target = target,
             .optimize = optimize,
+            .link_libc = true,
             .imports = &.{
                 .{ .name = "utils", .module = utils_mod },
             },
