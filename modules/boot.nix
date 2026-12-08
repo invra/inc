@@ -60,8 +60,5 @@
           '';
         };
       };
-
-      # Greeter
-      services.displayManager.ly.enable = true;
     };
 }
