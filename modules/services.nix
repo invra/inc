@@ -32,7 +32,37 @@
           gvfs.enable = true;
           fwupd.enable = true;
           libinput.enable = true;
-          openssh.enable = true;
+          openssh = {
+            enable = true;
+            settings = {
+              PasswordAuthentication = false;
+              KbdInteractiveAuthentication = false;
+              PubkeyAuthentication = true;
+              PermitRootLogin = "no";
+            };
+            
+            extraConfig = ''
+              Match User vmmanager
+                PermitTTY no
+                AllowAgentForwarding no
+                AllowTcpForwarding no
+                X11Forwarding no
+                PermitTunnel no
+                PermitUserRC no
+            '';
+          };
+          zerotierone.enable = true;
+        };
+        users.users.vmmanager = {
+          isNormalUser = true;
+          description = "Remote VM Manager";
+          extraGroups = [ "libvirtd" ];
+          shell = pkgs.bash;
+          initialPassword = "password";
+          openssh.authorizedKeys.keys = [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIyQDOhH3zIRzK5ejFy2kJeScdBG2Nhnuo0+zK6e3m9B deracul@deracul"
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID6bPvUPQ5ySetCQG8000EabUwK1Sh/rg4ubgAgfuWFp invra@NixOS"
+          ];
         };
         networking = {
           useNetworkd = true;

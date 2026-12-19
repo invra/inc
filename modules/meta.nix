@@ -32,7 +32,7 @@
         nixos.base = {
           users.users.${config.flake.meta.owner.username} = {
             isNormalUser = true;
-            initialPassword = "";
+            initialPassword = "password";
             extraGroups = [ "input" ];
           };
 
