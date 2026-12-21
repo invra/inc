@@ -34,7 +34,7 @@ in
 
         programs.nix-ld = {
           enable = true;
-          libraries = with pkgs; [ stdenv.cc.cc.lib ];
+          # libraries = with pkgs; [ stdenv.cc.cc.lib ];
         };
 
         environment = {
