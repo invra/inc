@@ -116,9 +116,7 @@ in
           extraConfig = ''
             #!/bin/nu
             def create_left_prompt [] {
-              let path = (ansi blue) + ($env.PWD | str replace $env.HOME "~")
-
-              $path + (ansi reset) + "\n"
+              $"(ansi green)(whoami) (ansi blue)($env.PWD | str replace $env.HOME "~") (ansi reset)\n"
             }
             $env.PROMPT_COMMAND = { || create_left_prompt };
             $env.PROMPT_INDICATOR = { || $"(ansi green)λ(ansi reset) " };
