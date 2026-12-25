@@ -22,13 +22,6 @@
         enable = true;
         defaultBrowser = true;
 
-        extensions = [
-          {
-            id = "fmkadmapgofadopljbjfkapdkoienihi";
-            hash = "sha256-2S4RIqFjYsxVEJJwaKWxqNULQ+HzviXDEX98AFgHswI=";
-          }
-        ];
-
         extraFlags = [
           "--force-dark-mode"
         ];
