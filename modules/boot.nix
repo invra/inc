@@ -10,7 +10,7 @@
 
         kernel.sysctl = {
           "vm.max_map_count" = 2147483642;
-          "vm.swappiness" = 10;
+          "vm.swappiness" = 60;
         };
 
         initrd.includeDefaultModules = false;
@@ -60,5 +60,12 @@
           '';
         };
       };
+
+      swapDevices = [
+        {
+          device = "/swapfile";
+          size = 16 * 1024;
+        }
+      ];
     };
 }
