@@ -32,7 +32,18 @@
               exec "$player"
             fi
 
-            # Otherwise start the managed service and wait for Soloist to register.
+            # Otherwise make sure the one-time API key setup has been done.
+            key_file="''${XDG_DATA_HOME:-$HOME/.local/share}/soloist/credentials/api_key"
+            if [ ! -f "$key_file" ]; then
+              echo "spotify_player: Spotify Soloist is not set up yet (missing $key_file)." >&2
+              echo "  1. Create an API key: https://developer.spotify.com/dashboard/soloist" >&2
+              echo "  2. Save it:  soloist setup-api-key" >&2
+              echo "  3. Pair once: soloist -n $device --pair" >&2
+              echo "  4. Launch:   spotify_player" >&2
+              exit 1
+            fi
+
+            # Start the managed service and wait for Soloist to register.
             if ! "${pkgs.systemd}/bin/systemctl" --user start soloist.service; then
               echo "spotify_player: could not start soloist.service" >&2
               echo "Check: systemctl --user status soloist.service" >&2
@@ -158,6 +169,7 @@
             "wireplumber.service"
           ];
           PartOf = [ "graphical-session.target" ];
+          ConditionPathExists = "%h/.local/share/soloist/credentials/api_key";
         };
         Service = {
           ExecStart = "${pkgs.soloist}/bin/soloist -n ${soloistDeviceName}";
