@@ -3,7 +3,7 @@
   flake.modules.nixos.base =
     { pkgs, ... }:
     {
-      users.groups.libvirtd.members = [ config.flake.meta.owner.username ];  
+      users.groups.libvirtd.members = [ config.flake.meta.owner.username ];
 
       programs.virt-manager.enable = true;
       environment.systemPackages = with pkgs; [ winboat ];

@@ -41,7 +41,7 @@ let
             "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
           ];
         };
-        gc = {  
+        gc = {
           automatic = true;
           options = "--delete-older-than 1d";
         };

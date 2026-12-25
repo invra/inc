@@ -40,7 +40,7 @@
               PubkeyAuthentication = true;
               PermitRootLogin = "no";
             };
-            
+
             extraConfig = ''
               Match User vmmanager
                 PermitTTY no

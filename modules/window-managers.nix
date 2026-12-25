@@ -261,7 +261,13 @@ in
               };
 
               output.DP-3 = {
-                workspaces = [ "1" "2" "3" "4" "5" ];
+                workspaces = [
+                  "1"
+                  "2"
+                  "3"
+                  "4"
+                  "5"
+                ];
                 workspace_axis = "horizontal";
                 mode = "2560x1440@200";
               };

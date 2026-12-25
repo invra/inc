@@ -96,15 +96,14 @@ in
         nushell = {
           enable = true;
           loadSessionVariables = true;
-          shellAliases =
-            {
-              l = "ls -l";
-              la = "ls -al";
-              edit = "taskset -c 0-7 hx";
-              fuckoff = "exit";
-              doas = if darwin then "sudo" else "${pkgs.doas-sudo-shim}/bin/sudo";
-              q = "exit";
-            };
+          shellAliases = {
+            l = "ls -l";
+            la = "ls -al";
+            edit = "taskset -c 0-7 hx";
+            fuckoff = "exit";
+            doas = if darwin then "sudo" else "${pkgs.doas-sudo-shim}/bin/sudo";
+            q = "exit";
+          };
 
           settings = {
             show_banner = false;

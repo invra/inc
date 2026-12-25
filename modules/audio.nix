@@ -12,7 +12,14 @@
         extraConfig.pipewire = {
           "10-clock-settings"."context.properties" = {
             "default.clock.rate" = 192000;
-            "default.clock.allowed-rates" = [ 44100 48000 88200 96000 176400 192000 ];
+            "default.clock.allowed-rates" = [
+              44100
+              48000
+              88200
+              96000
+              176400
+              192000
+            ];
 
             "default.clock.quantum" = 1024;
             "default.clock.min-quantum" = 64;
@@ -25,14 +32,20 @@
                 "node.description" = "MOTU M4 1-2";
                 "capture.props" = {
                   "target.object" = "alsa_input.usb-MOTU_M4_M4MA0EE3AS-00.Direct__Direct__source";
-                  "audio.position" = [ "FL" "FR" ];
+                  "audio.position" = [
+                    "FL"
+                    "FR"
+                  ];
                   "stream.dont-remix" = true;
                   "node.passive" = true;
                 };
                 "playback.props" = {
                   "node.name" = "motu_m4_in_1_2";
                   "media.class" = "Audio/Source";
-                  "audio.position" = [ "FL" "FR" ];
+                  "audio.position" = [
+                    "FL"
+                    "FR"
+                  ];
                 };
               };
             }
@@ -42,14 +55,20 @@
                 "node.description" = "MOTU M4 3-4";
                 "capture.props" = {
                   "target.object" = "alsa_input.usb-MOTU_M4_M4MA0EE3AS-00.Direct__Direct__source";
-                  "audio.position" = [ "RL" "RR" ];
+                  "audio.position" = [
+                    "RL"
+                    "RR"
+                  ];
                   "stream.dont-remix" = true;
                   "node.passive" = true;
                 };
                 "playback.props" = {
                   "node.name" = "motu_m4_in_3_4";
                   "media.class" = "Audio/Source";
-                  "audio.position" = [ "FL" "FR" ];
+                  "audio.position" = [
+                    "FL"
+                    "FR"
+                  ];
                 };
               };
             }
