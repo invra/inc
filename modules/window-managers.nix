@@ -73,7 +73,7 @@ in
             mode.main.binding = {
               alt-space = "layout floating tiling";
               alt-enter = "fullscreen";
-              cmd-enter = "exec-and-forget ${pkgs.ghostty-bin}/bin/ghostty";
+              cmd-enter = "exec-and-forget ${pkgs.alacritty}/bin/alacritty";
               cmd-backslash = "exec-and-forget ${pkgs.emacs}/bin/emacs";
               cmd-shift-s = "exec-and-forget screencapture -i -c";
               alt-b = "exec-and-forget open -na helium";
@@ -231,7 +231,7 @@ in
                 "Super+Space" = "spawn ${pkgs.tofi}/bin/tofi-drun --drun-launch=true";
                 "Mod+Shift+S" = "spawn noctalia msg screenshot-region";
                 "Mod+Shift+C" = "spawn  noctalia msg color-pick";
-                "Super+Return" = "spawn ${pkgs.ghostty}/bin/ghostty";
+                "Super+Return" = "spawn ${pkgs.alacritty}/bin/alacritty";
                 "Mod+F" = "spawn luciole";
                 "Mod+B" = "spawn xdg-open https:";
 

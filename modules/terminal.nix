@@ -18,9 +18,10 @@ let
       };
       environment.systemPackages =
         with pkgs;
-        [ fastfetch ]
-        ++ lib.optionals stdenv.hostPlatform.isLinux [ ghostty ]
-        ++ lib.optionals stdenv.hostPlatform.isDarwin [ ghostty-bin ];
+        [
+          fastfetch
+          alacritty
+        ];
     };
 in
 {
@@ -72,16 +73,22 @@ in
     {
       home.file.".hushlogin".text = "";
       programs = {
-        ghostty = {
+        alacritty = {
           enable = true;
           package = if linux then pkgs.ghostty else pkgs.ghostty-bin;
+          theme = "rose_pine";
           settings = {
-            theme = "Rose Pine";
-            font-size = 16.0;
-            font-family = "Lilex";
-            background-opacity = if linux then lib.mkForce 0.85 else lib.mkForce 0.95;
-            macos-titlebar-style = "hidden";
-            quit-after-last-window-closed = true;
+            window = {
+              decorations = "Buttonless";
+              opacity = if linux then lib.mkForce 0.85 else lib.mkForce 0.95;
+            };
+            font = {
+              size = 14.0;
+              normal = {
+                family = "Lilex";
+              };
+            };
+            mouse.hide_when_typing = true;
           };
         };
         carapace = {

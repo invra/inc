@@ -27,7 +27,7 @@
         terminal-exec = {
           enable = true;
           settings = {
-            default = [ "ghostty.desktop" ];
+            default = [ "Alacritty.desktop" ];
           };
         };
 

@@ -23,4 +23,4 @@ Terminal-based workflows
 * gh (GitHub CLI)
 * glab (Gitlab CLI)
 * btop
-* ghostty
+* alacritty
