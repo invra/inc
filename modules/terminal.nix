@@ -75,7 +75,6 @@ in
       programs = {
         alacritty = {
           enable = true;
-          package = if linux then pkgs.ghostty else pkgs.ghostty-bin;
           theme = "rose_pine";
           settings = {
             window = {
