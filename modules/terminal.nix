@@ -152,6 +152,8 @@ in
           } catch _ { }
         }
 
+        fn du {|@paths| ${pkgs.dua}/bin/dua aggregate $@paths }
+
         fn prompts {
           var user = $E:USER
           var host = (platform:hostname)
