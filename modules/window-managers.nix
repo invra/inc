@@ -118,7 +118,6 @@ in
           enable = true;
           package = umbrielPatched pkgs;
         };
-        services.desktopManager.plasma6.enable = true;
       };
 
     homeManager.base =
